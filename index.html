@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MessMate</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="app-header">
+    <h1>MessMate</h1>
+    <p class="tagline">Find the best mess near you</p>
+
+    <!-- Search & Sort -->
+    <div class="controls">
+      <input id="searchInput" type="text" placeholder="Search messes, areas or dishes..." />
+      <select id="sortSelect">
+        <option value="ratingDesc">Sort by Rating</option>
+        <option value="priceAsc">Sort by Price (Low → High)</option>
+        <option value="priceDesc">Sort by Price (High → Low)</option>
+        <option value="nameAsc">Sort by Name (A → Z)</option>
+        <option value="distAsc">Sort by Distance</option>
+      </select>
+      <button id="themeToggle" class="btn-outline tiny">Toggle Theme</button>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="chipset">
+      <label class="chip veg">
+        <input type="checkbox" name="ftype" value="Veg" checked />
+        Veg
+      </label>
+      <label class="chip nonveg">
+        <input type="checkbox" name="ftype" value="Non-Veg" checked />
+        Non-Veg
+      </label>
+      <label class="chip favs">
+        <input type="checkbox" id="showFavs" />
+        Show Favorites Only
+      </label>
+    </div>
+
+    <!-- Rating Filter -->
+    <div class="filters">
+      <label for="ratingMin">Min Rating:</label>
+      <select id="ratingMin">
+        <option value="0">Any</option>
+        <option value="3">3+</option>
+        <option value="3.5">3.5+</option>
+        <option value="4">4+</option>
+        <option value="4.5">4.5+</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- ===== Layout ===== -->
+  <main class="layout">
+    <!-- Mess List -->
+    <section>
+      <h2>Available Messes (<span id="messCount">0</span>)</h2>
+      <div id="list" class="mess-list"></div>
+    </section>
+
+    <!-- Map Panel -->
+    <aside class="map-panel">
+      <div class="map-header">
+        <strong>Location Map</strong>
+        <div class="map-buttons">
+          <button id="openInMaps" class="btn-outline tiny" disabled>Google Maps</button>
+          <button id="directionsWalk" class="btn-outline tiny" disabled>🚶</button>
+          <button id="directionsDrive" class="btn-outline tiny" disabled>🚗</button>
+        </div>
+      </div>
+      <iframe id="mapFrame" src="" loading="lazy"></iframe>
+      <p class="map-hint">Select a mess card to view on the map</p>
+    </aside>
+  </main>
+
+  <!-- ===== Modal ===== -->
+  <dialog id="detailsModal" class="modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="detailsModal.close()">✕</button>
+      <h3 id="mName"></h3>
+      <p id="mType"></p>
+      <div class="pillrow">
+        <span class="pill" id="mPrice"></span>
+        <span class="pill" id="mRating"></span>
+        <span class="pill" id="mDistance"></span>
+        <span class="pill" id="mOpen"></span>
+      </div>
+      <p><strong>Area:</strong> <span id="mArea"></span></p>
+      <p><strong>Phone:</strong> <span id="mPhone"></span></p>
+      <p><strong>Hours Today:</strong> <span id="mHours"></span></p>
+      <p><strong>Today's Menu:</strong></p>
+      <ul id="mMenu" class="menu-list"></ul>
+      <div class="modal-actions">
+        <button id="modalMapBtn" class="btn">📍 View on Map</button>
+        <button id="modalWalkBtn" class="btn-outline">🚶 Walking</button>
+        <button id="modalDriveBtn" class="btn-outline">🚗 Driving</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTop" class="scrolltop">↑</button>
+
+  <footer class="footer">© 2025 MessMate</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
